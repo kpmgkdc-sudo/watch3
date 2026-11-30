@@ -18,6 +18,9 @@
         <property
             android:name="com.google.wear.watchface.format.publisher"
             android:value="CustomDev" />
+
+        <property
+            android:name="com.google.android.wearable.watchface.format.watch_face_info"
+            android:resource="@xml/watch_face_info" />
     </application>
 </manifest>
-
