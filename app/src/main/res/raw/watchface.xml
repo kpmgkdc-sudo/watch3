@@ -1,1 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+    <Metadata key="STEP_GOAL" value="10000" />
+
+    <Scene backgroundColor="#FF000000">
+        <!-- 1. 背景层：右侧黑白淡紫纵向几何条纹 -->
+        <Group name="BackgroundStripes" x="0" y="0" width="450" height="450">
+            <!-- 白色主竖条 -->
+            <PartDraw x="218" y="0" width="38" height="450">
+                <Rectangle x="0" y="0" width="38" height="450">
+                    <Fill color="#FFF3EFE6" />
+                </Rectangle>
+            </PartDraw>
+            <!-- 淡紫色竖条 1 -->
+            <PartDraw x="256" y="0" width="44" height="450">
+                <Rectangle x="0" y="0" width="44" height="450">
+                    <Fill color="#FFDCD4E8" />
+                </Rectangle>
+            </PartDraw>
+            <!-- 黑色间隔条 -->
+            <PartDraw x="300" y="0" width="16" height="450">
+                <Rectangle x="0" y="0" width="16" height="450">
+                    <Fill color="#FF000000" />
+                </Rectangle>
+            </PartDraw>
+            <!-- 淡紫色竖条 2 -->
+            <PartDraw x="316" y="0" width="36" height="450">
+                <Rectangle x="0" y="0" width="36" height="450">
+                    <Fill color="#FFDCD4E8" />
+                </Rectangle>
+            </PartDraw>
+        </Group>
+
+        <!-- 2. 左上角：天气温度与图标 (8° + 多云) -->
+        <Group name="WeatherGroup" x="115" y="42" width="70" height="75">
+            <Transform target="angle" value="-18" />
+            <PartText x="0" y="0" width="70" height="30">
+                <Text align="CENTER">
+                    <Font family="chunky_sans" size="22" color="#FFF3EFE6">
+                        <Template>%s°<Parameter expression="[WEATHER.TEMPERATURE]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+            <PartImage x="21" y="32" width="28" height="28">
+                <Image resource="ic_weather" />
+            </PartImage>
+        </Group>
+
+        <!-- 3. 底部：心率数值与爱心 (86) -->
+        <Group name="HeartRateGroup" x="145" y="362" width="80" height="65">
+            <PartImage x="28" y="0" width="24" height="24">
+                <Image resource="ic_heart" />
+            </PartImage>
+            <PartText x="0" y="26" width="80" height="34">
+                <Text align="CENTER">
+                    <Font family="chunky_sans" size="26" color="#FFF3EFE6">
+                        <Template>%d<Parameter expression="[HEART_RATE]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- 4. 核心大时间层：交错拼接双色时钟 -->
+        <!-- 分钟 (下层：淡紫与暖米色拼接效果，倾斜 -10 度) -->
+        <Group name="MinuteBlock" x="65" y="215" width="185" height="145">
+            <Transform target="angle" value="-10" />
+            <!-- 黑色描边底层，制造数字重叠时的切割边界感 -->
+            <PartText x="0" y="0" width="185" height="145">
+                <Text align="CENTER">
+                    <Font family="chunky_sans" size="132" color="#FFDCD4E8">
+                        <Stroke color="#FF000000" thickness="6" />
+                        <Template>%02d<Parameter expression="[MINUTE]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- 小时 (上层：暖米色，倾斜 -10 度，略微压住分钟顶部) -->
+        <Group name="HourBlock" x="55" y="102" width="175" height="135">
+            <Transform target="angle" value="-10" />
+            <PartText x="0" y="0" width="175" height="135">
+                <Text align="CENTER">
+                    <Font family="chunky_sans" size="126" color="#FFF3EFE6">
+                        <Stroke color="#FF000000" thickness="6" />
+                        <Template>%02d<Parameter expression="[HOUR_0_23]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- 秒数圆形徽章 (悬浮在小时与分钟右侧交界处) -->
+        <Group name="SecondBadge" x="195" y="198" width="56" height="56">
+            <PartDraw x="0" y="0" width="56" height="56">
+                <Ellipse x="0" y="0" width="56" height="56">
+                    <Fill color="#FFF3EFE6" />
+                    <Stroke color="#FF000000" thickness="3" />
+                </Ellipse>
+            </PartDraw>
+            <PartText x="0" y="12" width="56" height="32">
+                <Text align="CENTER">
+                    <Font family="chunky_sans" size="24" color="#FF111111">
+                        <Template>%02d<Parameter expression="[SECOND]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- 5. 右上：电量圆环组件 (44%) -->
+        <Group name="BatteryWidget" x="182" y="38" width="114" height="114">
+            <!-- 纯黑圆形底盘 -->
+            <PartDraw x="0" y="0" width="114" height="114">
+                <Ellipse x="0" y="0" width="114" height="114">
+                    <Fill color="#FF141414" />
+                    <Stroke color="#FF333333" thickness="2" />
+                </Ellipse>
+            </PartDraw>
+            <!-- 电量进度弧线 -->
+            <PartDraw x="10" y="10" width="94" height="94">
+                <Arc centerX="47" centerY="47" width="94" height="94"
+                     startAngle="0" endAngle="360">
+                    <Stroke color="#FF2C2C2C" thickness="8" cap="ROUND" />
+                </Arc>
+                <Arc centerX="47" centerY="47" width="94" height="94"
+                     startAngle="0" endAngle="[BATTERY_PERCENT] * 3.6">
+                    <Stroke color="#FFF3EFE6" thickness="8" cap="ROUND" />
+                </Arc>
+            </PartDraw>
+            <!-- 电池小图标与数字 -->
+            <PartImage x="48" y="26" width="18" height="24">
+                <Image resource="ic_battery" />
+            </PartImage>
+            <PartText x="22" y="54" width="70" height="32">
+                <Text align="CENTER">
+                    <Font family="chunky_sans" size="24" color="#FFF3EFE6">
+                        <Template>%d<Parameter expression="[BATTERY_PERCENT]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- 6. 右中：星期圆环 + 日期月份双层表盘 (WED / 26 FEB) -->
+        <Group name="DateWheelWidget" x="242" y="142" width="136" height="136">
+            <!-- 黑色圆形外框 -->
+            <PartDraw x="0" y="0" width="136" height="136">
+                <Ellipse x="0" y="0" width="136" height="136">
+                    <Fill color="#FF141414" />
+                    <Stroke color="#FF444444" thickness="2" />
+                </Ellipse>
+            </PartDraw>
+            <!-- 外圈星期弧形文字 (根据星期几自动旋转，将当天置于左上高亮位) -->
+            <Group x="0" y="0" width="136" height="136">
+                <Transform target="angle" value="([DAY_OF_WEEK] - 4) * -51.4" />
+                <PartText x="4" y="4" width="128" height="128">
+                    <Text align="CENTER">
+                        <Font family="chunky_sans" size="13" color="#FFDCD4E8">
+                            MON  TUE  WED  THU  FRI  SAT  SUN
+                        </Font>
+                    </Text>
+                </PartText>
+            </Group>
+            <!-- 内圈日期数字 (26) -->
+            <PartText x="28" y="34" width="80" height="40">
+                <Text align="CENTER">
+                    <Font family="chunky_sans" size="32" color="#FFF3EFE6">
+                        <Template>%02d<Parameter expression="[DAY]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+            <!-- 内圈月份缩写 (FEB) -->
+            <PartText x="28" y="74" width="80" height="28">
+                <Text align="CENTER">
+                    <Font family="chunky_sans" size="20" color="#FFF3EFE6">
+                        <Template>%s<Parameter expression="[MONTH_S]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- 7. 右下：步数圆形组件 (15 / 15k) -->
+        <Group name="StepsWidget" x="224" y="268" width="112" height="112">
+            <PartDraw x="0" y="0" width="112" height="112">
+                <Ellipse x="0" y="0" width="112" height="112">
+                    <Fill color="#FF141414" />
+                    <Stroke color="#FFF3EFE6" thickness="3" />
+                </Ellipse>
+            </PartDraw>
+            <PartImage x="42" y="22" width="28" height="28">
+                <Image resource="ic_shoe" />
+            </PartImage>
+            <!-- 显示千步单位（如 15200 步显示为 15），也可改为 %d 显示完整步数 -->
+            <PartText x="16" y="56" width="80" height="32">
+                <Text align="CENTER">
+                    <Font family="chunky_sans" size="24" color="#FFF3EFE6">
+                        <Template>%d<Parameter expression="[STEP_COUNT] / 1000" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- 8. 常亮模式 (AOD) 省电层：像素点亮率 < 10%，符合 Pixel Watch 1 规范 -->
+        <Variant mode="AMBIENT" target="alpha" value="0" />
+    </Scene>
+</WatchFace>
 
